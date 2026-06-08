@@ -1,0 +1,17 @@
+alter table public.users enable row level security;alter table public.plans enable row level security;alter table public.orders enable row level security;alter table public.subscriptions enable row level security;alter table public.categories enable row level security;alter table public.templates enable row level security;alter table public.invitations enable row level security;alter table public.guests enable row level security;alter table public.rsvps enable row level security;alter table public.media_assets enable row level security;alter table public.system_settings enable row level security;
+create or replace function public.current_app_user_id() returns uuid language sql stable as $$ select id from public.users where auth_user_id = auth.uid() $$;
+create or replace function public.is_admin() returns boolean language sql stable as $$ select exists(select 1 from public.users where auth_user_id = auth.uid() and role='admin') $$;
+create policy "users own or admin" on public.users for select using (id=public.current_app_user_id() or public.is_admin());
+create policy "plans public active" on public.plans for select using (status='active' or public.is_admin());
+create policy "admin manage plans" on public.plans for all using (public.is_admin()) with check (public.is_admin());
+create policy "orders own or admin" on public.orders for select using (user_id=public.current_app_user_id() or public.is_admin());
+create policy "subscriptions own or admin" on public.subscriptions for select using (user_id=public.current_app_user_id() or public.is_admin());
+create policy "categories readable" on public.categories for select using (status='active' or public.is_admin());
+create policy "templates readable active" on public.templates for select using (status='active' or public.is_admin());
+create policy "admin manage templates" on public.templates for all using (public.is_admin()) with check (public.is_admin());
+create policy "invitations owner or admin" on public.invitations for select using (user_id=public.current_app_user_id() or public.is_admin());
+create policy "invitations owner update" on public.invitations for update using (user_id=public.current_app_user_id() or public.is_admin()) with check (user_id=public.current_app_user_id() or public.is_admin());
+create policy "guests owner or admin" on public.guests for select using (public.is_admin() or exists(select 1 from public.invitations i where i.id=invitation_id and i.user_id=public.current_app_user_id()));
+create policy "rsvps owner or admin" on public.rsvps for select using (public.is_admin() or exists(select 1 from public.invitations i where i.id=invitation_id and i.user_id=public.current_app_user_id()));
+create policy "media owner or admin" on public.media_assets for select using (user_id=public.current_app_user_id() or public.is_admin());
+create policy "settings admin" on public.system_settings for all using (public.is_admin()) with check (public.is_admin());

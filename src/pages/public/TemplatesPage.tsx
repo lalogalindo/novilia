@@ -1,0 +1,2 @@
+import {TemplateGallery} from '../../components/templates/TemplateGallery';import {mockTemplates} from '../../data/mockData';
+export function TemplatesPage(){return <main className="mx-auto max-w-7xl px-6 py-10"><h1 className="mb-2 text-3xl font-bold text-novilia-ink">Catálogo de templates</h1><p className="mb-8 text-slate-600">Categoría MVP: wedding.</p><TemplateGallery templates={mockTemplates}/></main>}

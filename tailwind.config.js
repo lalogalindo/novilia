@@ -1,0 +1,1 @@
+export default {content:['./index.html','./src/**/*.{ts,tsx}'],theme:{extend:{colors:{novilia:{wine:'#7B2434',gold:'#C9A45C',cream:'#FFF8EF',ink:'#2B1B1B'}},fontFamily:{heading:['Cormorant Garamond','serif'],body:['Montserrat','ui-sans-serif','system-ui']}}},plugins:[]}

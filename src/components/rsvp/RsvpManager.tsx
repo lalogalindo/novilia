@@ -1,0 +1,2 @@
+import {useState} from 'react';import type {Guest} from '../../types/domain';import {mockGuests} from '../../data/mockData';import {GuestCsvUpload} from './GuestCsvUpload';import {GuestUrlReport} from './GuestUrlReport';
+export function RsvpManager({invitationSlug}:{invitationSlug:string}){const [guests,setGuests]=useState<Guest[]>(mockGuests);return <div className="grid gap-6"><GuestCsvUpload invitationSlug={invitationSlug} onGuests={setGuests}/><GuestUrlReport guests={guests}/></div>}

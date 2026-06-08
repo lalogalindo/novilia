@@ -1,0 +1,1 @@
+export function AccountMockPage(){return <div className="card"><h1 className="text-2xl font-bold text-novilia-wine">Cuenta / plan / pagos mock</h1><p className="mt-2 text-slate-600">Preparado para Supabase Auth y Stripe en fases posteriores.</p></div>}
