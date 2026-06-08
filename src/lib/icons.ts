@@ -1,0 +1,1 @@
+export {FontAwesomeIcon} from '@fortawesome/react-fontawesome';export {faArrowRight,faBars,faCalendarDays,faChartLine,faCheck,faCircleInfo,faClipboardList,faCreditCard,faDownload,faEye,faGear,faGem,faGift,faHeart,faImage,faList,faLock,faMagnifyingGlass,faPen,faPlay,faPlus,faRightToBracket,faTableColumns,faUsers,faVideo} from '@fortawesome/free-solid-svg-icons';

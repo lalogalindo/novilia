@@ -1,0 +1,2 @@
+import {useParams} from 'react-router-dom';import {InvitationRenderer} from '../../components/invitation/InvitationRenderer';import {mockTemplates} from '../../data/mockData';
+export function TemplatePreviewPage(){const {slug}=useParams();const tpl=mockTemplates.find(t=>t.slug===slug)??mockTemplates[0];return <InvitationRenderer templateSnapshotJson={tpl.sectionsSchema} contentJson={tpl.defaultContentJson} themeJson={tpl.themeJson}/>}

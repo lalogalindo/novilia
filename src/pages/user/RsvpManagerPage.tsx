@@ -1,0 +1,2 @@
+import {useParams} from 'react-router-dom';import {RsvpManager} from '../../components/rsvp/RsvpManager';import {mockInvitations} from '../../data/mockData';
+export function RsvpManagerPage(){const {id}=useParams();const inv=mockInvitations.find(i=>i.id===id)??mockInvitations[0];return <div><h1 className="mb-6 text-3xl font-bold text-novilia-ink">RSVP Manager · {inv.title}</h1><RsvpManager invitationSlug={inv.slug}/></div>}
